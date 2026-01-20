@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Robot Arm Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>⚙️ Settings</h1>
+        <a href="/" class="nav-link">← Back to Simulation</a>
+    </nav>
+
+    <div class="settings-container">
+        <div class="settings-panel">
+            <h2>🦾 Robot Arm Dimensions</h2>
+            <p class="settings-description">Adjust the lengths of different limbs and joints. All values are in meters.</p>
+            
+            <!-- Slider Max Control -->
+            <div class="slider-max-control">
+                <label for="slider-max">Slider Maximum:</label>
+                <input type="number" id="slider-max" value="1" min="0.1" step="0.1">
+                <span class="unit">m</span>
+            </div>
+
+            <form id="settings-form">
+                <div class="setting-group" data-param="l_bs">
+                    <label>
+                        <span class="setting-name">Base to Shoulder Offset (l_bs)</span>
+                        <span class="setting-desc">Distance from rotation center to shoulder joint</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-l_bs" min="0" max="1" step="0.001" value="{{ config.l_bs }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="l_bs" name="l_bs" step="0.001" min="0.001" value="{{ config.l_bs }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" data-param="l1">
+                    <label>
+                        <span class="setting-name">Upper Arm Length (l1)</span>
+                        <span class="setting-desc">Shoulder to elbow distance</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-l1" min="0" max="1" step="0.001" value="{{ config.l1 }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="l1" name="l1" step="0.001" min="0.001" value="{{ config.l1 }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" data-param="l2">
+                    <label>
+                        <span class="setting-name">Forearm Length (l2)</span>
+                        <span class="setting-desc">Elbow to wrist distance</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-l2" min="0" max="1" step="0.001" value="{{ config.l2 }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="l2" name="l2" step="0.001" min="0.001" value="{{ config.l2 }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" data-param="l3">
+                    <label>
+                        <span class="setting-name">Wrist Length (l3)</span>
+                        <span class="setting-desc">Wrist to tool mount distance</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-l3" min="0" max="1" step="0.001" value="{{ config.l3 }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="l3" name="l3" step="0.001" min="0.001" value="{{ config.l3 }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" data-param="l_wt">
+                    <label>
+                        <span class="setting-name">Wrist Tool Offset (l_wt)</span>
+                        <span class="setting-desc">Tool mounting point offset</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-l_wt" min="0" max="1" step="0.001" value="{{ config.l_wt }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="l_wt" name="l_wt" step="0.001" min="0.001" value="{{ config.l_wt }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="setting-group" data-param="offset_z">
+                    <label>
+                        <span class="setting-name">Tool Z Offset (offset_z)</span>
+                        <span class="setting-desc">Vertical offset to tool tip</span>
+                    </label>
+                    <div class="dual-control">
+                        <input type="range" class="setting-slider" id="slider-offset_z" min="0" max="1" step="0.001" value="{{ config.offset_z }}">
+                        <div class="input-wrapper">
+                            <input type="number" class="setting-input" id="offset_z" name="offset_z" step="0.001" min="0" value="{{ config.offset_z }}">
+                            <span class="unit">m</span>
+                        </div>
+                    </div>
+                    <div class="slider-range">
+                        <span>0</span>
+                        <span class="max-label">1 m</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">💾 Save Settings</button>
+                    <button type="button" id="reset-defaults" class="btn btn-secondary">🔄 Reset to Defaults</button>
+                </div>
+            </form>
+
+            <div id="save-status" class="save-status"></div>
+        </div>
+
+        <div class="settings-panel">
+            <h2>📊 Current Configuration</h2>
+            <p class="preview-description">Preview shows proportional lengths of each segment</p>
+            
+            <div class="arm-diagram">
+                <canvas id="arm-preview-canvas" width="400" height="250"></canvas>
+            </div>
+            
+            <div class="config-summary">
+                <h3>Measurements</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="summary-label">Base Offset:</span>
+                        <span class="summary-value" id="summary-l_bs">0.1333 m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Upper Arm:</span>
+                        <span class="summary-value" id="summary-l1">0.425 m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Forearm:</span>
+                        <span class="summary-value" id="summary-l2">0.392 m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Wrist:</span>
+                        <span class="summary-value" id="summary-l3">0.127 m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Tool Offset:</span>
+                        <span class="summary-value" id="summary-l_wt">0.100 m</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Z Offset:</span>
+                        <span class="summary-value" id="summary-offset_z">0.140 m</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span class="summary-label">Total Reach:</span>
+                        <span class="summary-value" id="summary-total">0.944 m</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Settings page controller
+        class SettingsController {
+            constructor() {
+                this.config = {};
+                this.sliderMax = 1;
+                this.canvas = document.getElementById('arm-preview-canvas');
+                this.ctx = this.canvas.getContext('2d');
+                
+                this.params = ['l_bs', 'l1', 'l2', 'l3', 'l_wt', 'offset_z'];
+                
+                this.colors = {
+                    base: '#667eea',
+                    upperArm: '#00d4ff',
+                    forearm: '#ffa500',
+                    wrist: '#ff4444',
+                    tool: '#333333'
+                };
+                
+                this.init();
+            }
+            
+            async init() {
+                await this.loadConfig();
+                this.setupEventListeners();
+                this.updatePreview();
+            }
+            
+            async loadConfig() {
+                try {
+                    const response = await fetch('/api/config');
+                    this.config = await response.json();
+                    
+                    // Find max value for slider range
+                    const maxVal = Math.max(...Object.values(this.config));
+                    this.sliderMax = Math.ceil(maxVal * 10) / 10; // Round up to nearest 0.1
+                    if (this.sliderMax < 0.5) this.sliderMax = 0.5;
+                    
+                    document.getElementById('slider-max').value = this.sliderMax;
+                    
+                    // Update all controls
+                    this.params.forEach(param => {
+                        this.updateControlsForParam(param, this.config[param]);
+                    });
+                    
+                    this.updateSliderMaxLabels();
+                    this.updatePreview();
+                    
+                } catch (error) {
+                    console.error('Failed to load config:', error);
+                }
+            }
+            
+            setupEventListeners() {
+                // Slider max control
+                document.getElementById('slider-max').addEventListener('input', (e) => {
+                    this.sliderMax = parseFloat(e.target.value) || 1;
+                    this.updateSliderMaxLabels();
+                    this.updateAllSliders();
+                });
+                
+                // Individual parameter controls
+                this.params.forEach(param => {
+                    const slider = document.getElementById(`slider-${param}`);
+                    const input = document.getElementById(param);
+                    
+                    // Slider change
+                    slider.addEventListener('input', () => {
+                        const value = parseFloat(slider.value);
+                        input.value = value.toFixed(4);
+                        this.config[param] = value;
+                        this.updatePreview();
+                    });
+                    
+                    // Number input change
+                    input.addEventListener('input', () => {
+                        const value = parseFloat(input.value) || 0;
+                        this.config[param] = value;
+                        
+                        // Update slider (clamp to max)
+                        slider.value = Math.min(value, this.sliderMax);
+                        
+                        this.updatePreview();
+                    });
+                });
+                
+                // Form submit
+                document.getElementById('settings-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.saveConfig();
+                });
+                
+                // Reset button
+                document.getElementById('reset-defaults').addEventListener('click', () => {
+                    if (confirm('Are you sure you want to reset all settings to default values?')) {
+                        this.resetToDefaults();
+                    }
+                });
+            }
+            
+            updateControlsForParam(param, value) {
+                const slider = document.getElementById(`slider-${param}`);
+                const input = document.getElementById(param);
+                
+                if (slider) {
+                    slider.max = this.sliderMax;
+                    slider.value = Math.min(value, this.sliderMax);
+                }
+                if (input) {
+                    input.value = value;
+                }
+            }
+            
+            updateSliderMaxLabels() {
+                document.querySelectorAll('.max-label').forEach(label => {
+                    label.textContent = `${this.sliderMax} m`;
+                });
+                
+                document.querySelectorAll('.setting-slider').forEach(slider => {
+                    slider.max = this.sliderMax;
+                });
+            }
+            
+            updateAllSliders() {
+                this.params.forEach(param => {
+                    const slider = document.getElementById(`slider-${param}`);
+                    if (slider) {
+                        slider.max = this.sliderMax;
+                        slider.value = Math.min(this.config[param], this.sliderMax);
+                    }
+                });
+            }
+            
+            updatePreview() {
+                const ctx = this.ctx;
+                const width = 400;
+                const height = 250;
+                
+                // Clear canvas
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, width, height);
+                
+                // Get values
+                const { l_bs, l1, l2, l3, l_wt, offset_z } = this.config;
+                
+                // Calculate total length for scaling
+                const totalLength = l_bs + l1 + l2 + l3;
+                const maxWidth = width - 80;
+                const scale = totalLength > 0 ? maxWidth / totalLength : 1;
+                
+                const startX = 40;
+                const centerY = height / 2 - 20;
+                
+                let currentX = startX;
+                
+                // Draw base offset as a circle
+                const baseRadius = Math.max((l_bs * scale) / 2, 12);
+                ctx.beginPath();
+                ctx.arc(currentX + baseRadius, centerY, baseRadius, 0, Math.PI * 2);
+                ctx.strokeStyle = this.colors.base;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Fill with subtle color
+                ctx.fillStyle = 'rgba(102, 126, 234, 0.2)';
+                ctx.fill();
+                
+                currentX += baseRadius * 2;
+                this.drawJoint(ctx, currentX, centerY, 6, this.colors.base);
+                
+                // Label
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Base (l_bs)', startX + baseRadius, centerY + baseRadius + 15);
+                ctx.fillStyle = '#667eea';
+                ctx.fillText(`${l_bs.toFixed(3)}m`, startX + baseRadius, centerY + baseRadius + 28);
+                
+                // Draw upper arm
+                const upperArmWidth = l1 * scale;
+                ctx.beginPath();
+                ctx.moveTo(currentX, centerY);
+                ctx.lineTo(currentX + upperArmWidth, centerY);
+                ctx.strokeStyle = this.colors.upperArm;
+                ctx.lineWidth = 10;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                
+                const upperArmMidX = currentX + upperArmWidth / 2;
+                currentX += upperArmWidth;
+                this.drawJoint(ctx, currentX, centerY, 6, this.colors.upperArm);
+                
+                // Label
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px Arial';
+                ctx.fillText('Upper Arm (l1)', upperArmMidX, centerY - 20);
+                ctx.fillStyle = '#00d4ff';
+                ctx.fillText(`${l1.toFixed(3)}m`, upperArmMidX, centerY - 8);
+                
+                // Draw forearm
+                const forearmWidth = l2 * scale;
+                ctx.beginPath();
+                ctx.moveTo(currentX, centerY);
+                ctx.lineTo(currentX + forearmWidth, centerY);
+                ctx.strokeStyle = this.colors.forearm;
+                ctx.lineWidth = 7;
+                ctx.stroke();
+                
+                const forearmMidX = currentX + forearmWidth / 2;
+                currentX += forearmWidth;
+                this.drawJoint(ctx, currentX, centerY, 5, this.colors.forearm);
+                
+                // Label
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText('Forearm (l2)', forearmMidX, centerY + 35);
+                ctx.fillStyle = '#ffa500';
+                ctx.fillText(`${l2.toFixed(3)}m`, forearmMidX, centerY + 48);
+                
+                // Draw wrist
+                const wristWidth = l3 * scale;
+                ctx.beginPath();
+                ctx.moveTo(currentX, centerY);
+                ctx.lineTo(currentX + wristWidth, centerY);
+                ctx.strokeStyle = this.colors.wrist;
+                ctx.lineWidth = 5;
+                ctx.stroke();
+                
+                const wristMidX = currentX + wristWidth / 2;
+                currentX += wristWidth;
+                this.drawJoint(ctx, currentX, centerY, 4, this.colors.wrist);
+                
+                // Label
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText('Wrist (l3)', wristMidX, centerY - 20);
+                ctx.fillStyle = '#ff4444';
+                ctx.fillText(`${l3.toFixed(3)}m`, wristMidX, centerY - 8);
+                
+                // Draw tool
+                const toolLength = offset_z * scale;
+                ctx.beginPath();
+                ctx.moveTo(currentX, centerY);
+                ctx.lineTo(currentX, centerY + toolLength);
+                ctx.strokeStyle = this.colors.tool;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Tool tip
+                ctx.beginPath();
+                ctx.arc(currentX, centerY + toolLength, 4, 0, Math.PI * 2);
+                ctx.fillStyle = this.colors.tool;
+                ctx.fill();
+                
+                // Tool label
+                ctx.fillStyle = '#94a3b8';
+                ctx.textAlign = 'left';
+                ctx.fillText('Tool', currentX + 10, centerY + toolLength);
+                
+                // Draw proportion bar at bottom
+                this.drawProportionBar(ctx, width, height);
+                
+                // Update summary values
+                this.updateSummary();
+            }
+            
+            drawProportionBar(ctx, width, height) {
+                const { l_bs, l1, l2, l3 } = this.config;
+                const total = l_bs + l1 + l2 + l3;
+                
+                if (total <= 0) return;
+                
+                const barY = height - 30;
+                const barHeight = 15;
+                const barWidth = width - 80;
+                const startX = 40;
+                
+                // Background
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(startX, barY, barWidth, barHeight);
+                
+                // Segments
+                let currentX = startX;
+                
+                const segments = [
+                    { value: l_bs, color: this.colors.base, label: 'Base' },
+                    { value: l1, color: this.colors.upperArm, label: 'l1' },
+                    { value: l2, color: this.colors.forearm, label: 'l2' },
+                    { value: l3, color: this.colors.wrist, label: 'l3' }
+                ];
+                
+                segments.forEach(seg => {
+                    const segWidth = (seg.value / total) * barWidth;
+                    ctx.fillStyle = seg.color;
+                    ctx.fillRect(currentX, barY, segWidth, barHeight);
+                    
+                    // Percentage label
+                    if (segWidth > 30) {
+                        ctx.fillStyle = '#fff';
+                        ctx.font = '9px Arial';
+                        ctx.textAlign = 'center';
+                        const pct = ((seg.value / total) * 100).toFixed(0);
+                        ctx.fillText(`${pct}%`, currentX + segWidth/2, barY + 11);
+                    }
+                    
+                    currentX += segWidth;
+                });
+                
+                // Label
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText('Proportions:', startX, barY - 5);
+            }
+            
+            drawJoint(ctx, x, y, radius, color) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            
+            updateSummary() {
+                const { l_bs, l1, l2, l3, l_wt, offset_z } = this.config;
+                
+                document.getElementById('summary-l_bs').textContent = `${l_bs.toFixed(4)} m`;
+                document.getElementById('summary-l1').textContent = `${l1.toFixed(4)} m`;
+                document.getElementById('summary-l2').textContent = `${l2.toFixed(4)} m`;
+                document.getElementById('summary-l3').textContent = `${l3.toFixed(4)} m`;
+                document.getElementById('summary-l_wt').textContent = `${l_wt.toFixed(4)} m`;
+                document.getElementById('summary-offset_z').textContent = `${offset_z.toFixed(4)} m`;
+                
+                const total = l_bs + l1 + l2 + l3;
+                document.getElementById('summary-total').textContent = `${total.toFixed(4)} m`;
+            }
+            
+            async saveConfig() {
+                try {
+                    const response = await fetch('/api/config', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(this.config)
+                    });
+                    
+                    const result = await response.json();
+                    
+                    const statusEl = document.getElementById('save-status');
+                    statusEl.textContent = '✓ Settings saved successfully!';
+                    statusEl.className = 'save-status success';
+                    
+                    setTimeout(() => {
+                        statusEl.textContent = '';
+                        statusEl.className = 'save-status';
+                    }, 3000);
+                    
+                } catch (error) {
+                    const statusEl = document.getElementById('save-status');
+                    statusEl.textContent = '✗ Failed to save settings';
+                    statusEl.className = 'save-status error';
+                }
+            }
+            
+            async resetToDefaults() {
+                try {
+                    const response = await fetch('/api/config/reset', {
+                        method: 'POST'
+                    });
+                    
+                    const result = await response.json();
+                    this.config = result.config;
+                    
+                    // Update all controls
+                    this.params.forEach(param => {
+                        this.updateControlsForParam(param, this.config[param]);
+                    });
+                    
+                    this.updatePreview();
+                    
+                    const statusEl = document.getElementById('save-status');
+                    statusEl.textContent = '✓ Settings reset to defaults!';
+                    statusEl.className = 'save-status success';
+                    
+                    setTimeout(() => {
+                        statusEl.textContent = '';
+                        statusEl.className = 'save-status';
+                    }, 3000);
+                    
+                } catch (error) {
+                    console.error('Failed to reset config:', error);
+                }
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            new SettingsController();
+        });
+    </script>
+</body>
+</html>

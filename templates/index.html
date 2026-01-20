@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Arm Simulation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>🤖 Robot Arm Simulation</h1>
+        <a href="/settings" class="nav-link">⚙️ Settings</a>
+    </nav>
+
+    <div class="main-container">
+        <!-- Joint Controls Panel -->
+        <div class="controls-panel">
+            <h2>Joint Controls</h2>
+            
+            <!-- Mode Toggle -->
+            <div class="mode-toggle">
+                <button id="fk-mode-btn" class="mode-btn active">Forward Kinematics</button>
+                <button id="ik-mode-btn" class="mode-btn">Inverse Kinematics</button>
+            </div>
+            
+            <div id="fk-controls">
+            <div class="control-group">
+                <label for="base-angle">
+                    Base Rotation: <span id="base-value">0</span>°
+                </label>
+                <input type="range" id="base-angle" min="-180" max="180" value="0" step="1">
+                <div class="range-labels">
+                    <span>-180°</span>
+                    <span>180°</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="shoulder-angle">
+                    Shoulder: <span id="shoulder-value">45</span>°
+                </label>
+                <input type="range" id="shoulder-angle" min="0" max="180" value="45" step="1">
+                <div class="range-labels">
+                    <span>0°</span>
+                    <span>180°</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="elbow-angle">
+                    Elbow: <span id="elbow-value">45</span>°
+                </label>
+                <input type="range" id="elbow-angle" min="-180" max="180" value="45" step="1">
+                <div class="range-labels">
+                    <span>-180°</span>
+                    <span>180°</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="wrist-angle">
+                    Wrist: <span id="wrist-value">0</span>°
+                </label>
+                <input type="range" id="wrist-angle" min="-180" max="180" value="0" step="1">
+                <div class="range-labels">
+                    <span>-180°</span>
+                    <span>180°</span>
+                </div>
+            </div>
+
+            <button id="reset-angles" class="btn btn-secondary">Reset Angles</button>
+            </div>
+            
+            <!-- IK Controls (hidden by default) -->
+            <div id="ik-controls" class="hidden">
+                <div class="ik-instructions">
+                    <p>🎯 <strong>Click and drag</strong> any joint on the canvas to move it.</p>
+                    <p>🔒 <strong>Double-click</strong> a joint to lock/unlock it.</p>
+                    <p>The system will calculate the required joint angles automatically.</p>
+                </div>
+                
+                <div class="ik-target-select">
+                    <label>Select Target Joint:</label>
+                    <div class="joint-buttons">
+                        <button class="joint-btn active" data-joint="tool">🔧 Tool</button>
+                        <button class="joint-btn" data-joint="elbow">🟠 Forearm End</button>
+                        <button class="joint-btn" data-joint="shoulder">🔵 Upper Arm End</button>
+                        <button class="joint-btn" data-joint="shoulderPivot">⚪ Shoulder</button>
+                    </div>
+                </div>
+                
+                <div class="ik-view-select">
+                    <label>Drag in View:</label>
+                    <div class="view-buttons">
+                        <button class="view-btn active" data-view="top">Top View (X-Y)</button>
+                        <button class="view-btn" data-view="side">Side View (R-Z)</button>
+                    </div>
+                </div>
+                
+                <div class="joint-locks">
+                    <label>🔒 Lock Angles:</label>
+                    <div class="lock-grid">
+                        <div class="lock-item">
+                            <input type="checkbox" id="lock-base" class="lock-checkbox">
+                            <label for="lock-base">Base Rotation</label>
+                        </div>
+                        <div class="lock-item">
+                            <input type="checkbox" id="lock-shoulder" class="lock-checkbox">
+                            <label for="lock-shoulder">Shoulder Angle</label>
+                        </div>
+                        <div class="lock-item">
+                            <input type="checkbox" id="lock-elbow" class="lock-checkbox">
+                            <label for="lock-elbow">Elbow Angle</label>
+                        </div>
+                        <div class="lock-item">
+                            <input type="checkbox" id="lock-wrist" class="lock-checkbox">
+                            <label for="lock-wrist">Wrist Angle</label>
+                        </div>
+                    </div>
+                    <p class="lock-hint">Locked angles won't change during IK. Double-click joints to toggle.</p>
+                </div>
+                
+                <div class="target-position">
+                    <h4>Target Position</h4>
+                    <div class="target-inputs">
+                        <div class="input-row">
+                            <label>X:</label>
+                            <input type="number" id="target-x" step="0.01" value="0.5">
+                            <span>m</span>
+                        </div>
+                        <div class="input-row">
+                            <label>Y:</label>
+                            <input type="number" id="target-y" step="0.01" value="0.3">
+                            <span>m</span>
+                        </div>
+                        <div class="input-row">
+                            <label>Z:</label>
+                            <input type="number" id="target-z" step="0.01" value="0.2">
+                            <span>m</span>
+                        </div>
+                    </div>
+                    <button id="apply-ik" class="btn btn-primary">Apply IK</button>
+                </div>
+                
+                <button id="reset-ik" class="btn btn-secondary">Reset Position</button>
+            </div>
+        </div>
+
+        <!-- Visualization Area -->
+        <div class="visualization-container">
+            <div class="views-container">
+                <div class="view-panel">
+                    <h3>Top View (X-Y Plane)</h3>
+                    <canvas id="top-view-canvas" width="400" height="400"></canvas>
+                </div>
+                <div class="view-panel">
+                    <h3>Side View (R-Z Plane)</h3>
+                    <canvas id="side-view-canvas" width="400" height="400"></canvas>
+                </div>
+            </div>
+
+            <!-- Information Panel -->
+            <div class="info-panel">
+                <div class="info-section">
+                    <h3>📐 Angle Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Base:</span>
+                            <span id="info-base" class="info-value">0°</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Shoulder:</span>
+                            <span id="info-shoulder" class="info-value">45°</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Elbow:</span>
+                            <span id="info-elbow" class="info-value">45°</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Wrist:</span>
+                            <span id="info-wrist" class="info-value">0°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>📏 Distance Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">X:</span>
+                            <span id="info-x" class="info-value">0.000 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Y:</span>
+                            <span id="info-y" class="info-value">0.000 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Z:</span>
+                            <span id="info-z" class="info-value">0.000 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Radial (R):</span>
+                            <span id="info-r" class="info-value">0.000 m</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Distance:</span>
+                            <span id="info-total" class="info-value">0.000 m</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎯 End Effector Position</h3>
+                    <div class="info-grid">
+                        <div class="info-item wide">
+                            <span class="info-label">Tool Position:</span>
+                            <span id="info-tool-pos" class="info-value">(0.000, 0.000, 0.000)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
